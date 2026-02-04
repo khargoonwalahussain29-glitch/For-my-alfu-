@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff5f5;
+            color: #4a4a4a;
+            text-align: center;
+        }
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(255,192,203,0.3), rgba(255,192,203,0.3)), url('your-photo.jpg'); /* Replace with her photo */
+            background-size: cover;
+        }
+        h1 { font-size: 3rem; color: #ff4d6d; margin-bottom: 10px; }
+        .heart { color: #ff4d6d; font-size: 50px; animation: beat 1s infinite; }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        .container { padding: 50px 20px; max-width: 800px; margin: auto; }
+        .reasons { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .btn {
+            background-color: #ff4d6d;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .btn:hover { background-color: #c9184a; transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="heart">❤️</div>
+        <h1>Happy Valentine's Day, [Name]!</h1>
+        <p>I built this little corner of the internet just for you.</p>
+    </header>
+
+    <div class="container">
+        <div class="reasons">
+            <h2>3 Reasons You're My Favorite</h2>
+            <ul style="list-style: none; padding: 0; line-height: 2;">
+                <li>✨ Your laugh is the best sound I've ever heard.</li>
+                <li>🌟 How you always know exactly what to say.</li>
+                <li>🍕 Even our boring grocery trips are fun with you.</li>
+            </ul>
+        </div>
+        
+        <br><br>
+        
+        <button class="btn" onclick="celebrate()">Click for a Surprise!</button>
+    </div>
+
+    <script>
+        function celebrate() {
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '100vh';
+                heart.style.fontSize = Math.random() * 30 + 20 + 'px';
+                heart.style.transition = 'transform 3s linear, opacity 3s';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.style.transform = `translateY(-120vh) rotate(${Math.random() * 360}deg)`;
+                    heart.style.opacity = '0';
+                }, 100);
+            }
+            alert("I love you more than words can say!");
+        }
+    </script>
+</body>
+</html>
